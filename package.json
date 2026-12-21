@@ -10,7 +10,7 @@
     "build:pages": "node scripts/build-pages.mjs"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "dependencies": {
     "express": "^5.3.0",

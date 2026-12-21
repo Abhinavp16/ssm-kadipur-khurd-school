@@ -35,7 +35,8 @@ export function createDb(file, seedFn, { reset = false } = {}) {
   const save = () => { if (!timer) timer = setTimeout(writeNow, 150); };
   writeNow();
 
-  process.on('SIGINT', () => { if (timer) { clearTimeout(timer); writeNow(); } process.exit(0); });
+  // Save pending changes when the server is stopped (Ctrl-C locally, SIGTERM on hosting platforms).
+  for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { if (timer) { clearTimeout(timer); writeNow(); } process.exit(0); });
 
   return { data, save, flush: writeNow };
 }

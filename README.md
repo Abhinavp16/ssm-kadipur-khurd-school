@@ -96,4 +96,7 @@ data/          Created at runtime: db.json, uploaded files, cached NCERT PDFs, k
   ```
 
   GitHub Pages serves `docs/` from the `main` branch. On Pages the **Login** button opens a "school app coming soon" page, because GitHub Pages cannot run the Node.js server.
-- **The school app** (login, classes, chat, homework, grades) needs a Node.js host such as Render, Railway, a VPS or the school's own computer: run `npm install` and `npm start` there, behind HTTPS.
+- **The school app on Render (free):** `render.yaml` deploys the whole app (website, portal, API, live classes) as one web service in Singapore, rebuilt automatically on every push to `main`.
+  - Free plan: it sleeps after 15 minutes without visitors (the first visit then takes about 30 seconds), and its disk is temporary, so data entered by users resets on restart while the demo data is recreated. For real school use, move to a paid plan with a persistent disk, or to a database.
+  - Demo mode is on (`DEMO_MODE=true`): the login page shows the demo password so anyone with the link can try it. Set `DEMO_MODE=false` in Render before real use.
+- **Any other Node.js host** (Railway, a VPS, the school's own computer): run `npm install` and `npm start` behind HTTPS.

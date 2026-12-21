@@ -1,0 +1,19 @@
+# Render Blueprint: deploys the school app (website + portal + API) as one free web service.
+# Free plan notes: sleeps after 15 minutes without visitors; the disk is temporary, so data
+# entered by users resets when the service restarts (demo data is recreated automatically).
+services:
+  - type: web
+    name: ssm-kadipur-khurd-school
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/auth/config
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DEMO_MODE
+        value: "true"
