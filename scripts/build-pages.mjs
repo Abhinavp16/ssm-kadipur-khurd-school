@@ -1,7 +1,7 @@
 // Builds a static copy of the public website into docs/ for GitHub Pages.
 // GitHub Pages can't run the Node.js server, so:
 //   - school details come from docs/site.json instead of /api/public/site
-//   - "Login" opens docs/app.html, a short "app coming soon" page
+//   - "Login" opens docs/app.html, which wakes the hosted app (APP_URL) and then opens it
 //   - all links are relative, because Pages serves the site from /<repo>/
 // Usage: npm run build:pages
 import fs from 'node:fs';
@@ -11,6 +11,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
 const OUT = path.join(ROOT, 'docs');
+// The live school app (Render). Set APP_URL='' to show a "coming soon" page instead.
+const APP_URL = process.env.APP_URL ?? 'https://ssm-kadipur-khurd-school.onrender.com';
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
@@ -39,7 +41,7 @@ const defaults = {
 const site = {
   ...defaults, ...Object.fromEntries(Object.entries(pick(settings)).filter(([, v]) => v !== undefined)),
   // Only a true statement about the website itself — sample notices from the demo data are not published.
-  announcements: [{ id: 'web', title: 'Our new school website is online', body: 'Welcome! Learn about our school, classes and subjects here. The school app for online classes, homework and results is coming soon.', createdAt: Date.now() }],
+  announcements: [{ id: 'web', title: 'Our new school website is online', body: APP_URL ? 'Welcome! Learn about our school, classes and subjects here. A demo of the school app for online classes, homework and results is open — tap Login to try it.' : 'Welcome! Learn about our school, classes and subjects here. The school app for online classes, homework and results is coming soon.', createdAt: Date.now() }],
 };
 fs.writeFileSync(path.join(OUT, 'site.json'), JSON.stringify(site, null, 2));
 
@@ -50,7 +52,27 @@ fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
   icons: [{ src: 'assets/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' }],
 }, null, 2));
 
-// ---- "app coming soon" page (the real app needs the school server) ----
+// ---- Login page: wakes the hosted app (free servers sleep) and opens it; or "coming soon" if no APP_URL ----
+const appBody = APP_URL ? `
+      <span class="kicker">School app</span>
+      <h1>Opening the school app…</h1>
+      <div class="spinner" style="margin:18px auto"></div>
+      <p>The free server may take up to a minute to wake up the first time. Please wait — it opens by itself.</p>
+      <p class="hi">स्कूल ऐप खुल रहा है… पहली बार इसमें एक मिनट तक लग सकता है।</p>
+      <a class="btn primary lg" href="${APP_URL}/app">Open now</a>
+      <p class="tiny muted" style="margin-top:14px"><a href="./">← Back to the school website</a></p>
+      <script>
+        var app = ${JSON.stringify(APP_URL)};
+        var go = function () { location.replace(app + '/app'); };
+        fetch(app + '/api/auth/config', { mode: 'no-cors', cache: 'no-store' }).then(go, go);
+        setTimeout(go, 60000);
+      </script>` : `
+      <span class="kicker">School app</span>
+      <h1>Coming soon</h1>
+      <p>Online classes, homework, grades, attendance, chat and the NCERT library will open here once the school app goes live.
+        Students, parents and teachers will get their login details from the school office.</p>
+      <p class="hi">स्कूल ऐप जल्द शुरू होगा। लॉगिन विवरण विद्यालय कार्यालय से मिलेंगे।</p>
+      <a class="btn primary lg" href="./">← Back to the school website</a>`;
 fs.writeFileSync(path.join(OUT, 'app.html'), `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -75,13 +97,7 @@ fs.writeFileSync(path.join(OUT, 'app.html'), `<!DOCTYPE html>
 <body class="site">
   <main class="soon">
     <div class="card">
-      <img src="assets/logo-round.png" alt="School logo">
-      <span class="kicker">School app</span>
-      <h1>Coming soon</h1>
-      <p>Online classes, homework, grades, attendance, chat and the NCERT library will open here once the school app goes live.
-        Students, parents and teachers will get their login details from the school office.</p>
-      <p class="hi">स्कूल ऐप जल्द शुरू होगा। लॉगिन विवरण विद्यालय कार्यालय से मिलेंगे।</p>
-      <a class="btn primary lg" href="./">← Back to the school website</a>
+      <img src="assets/logo-round.png" alt="School logo">${appBody}
     </div>
   </main>
 </body>

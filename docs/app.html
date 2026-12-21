@@ -24,11 +24,18 @@
     <div class="card">
       <img src="assets/logo-round.png" alt="School logo">
       <span class="kicker">School app</span>
-      <h1>Coming soon</h1>
-      <p>Online classes, homework, grades, attendance, chat and the NCERT library will open here once the school app goes live.
-        Students, parents and teachers will get their login details from the school office.</p>
-      <p class="hi">स्कूल ऐप जल्द शुरू होगा। लॉगिन विवरण विद्यालय कार्यालय से मिलेंगे।</p>
-      <a class="btn primary lg" href="./">← Back to the school website</a>
+      <h1>Opening the school app…</h1>
+      <div class="spinner" style="margin:18px auto"></div>
+      <p>The free server may take up to a minute to wake up the first time. Please wait — it opens by itself.</p>
+      <p class="hi">स्कूल ऐप खुल रहा है… पहली बार इसमें एक मिनट तक लग सकता है।</p>
+      <a class="btn primary lg" href="https://ssm-kadipur-khurd-school.onrender.com/app">Open now</a>
+      <p class="tiny muted" style="margin-top:14px"><a href="./">← Back to the school website</a></p>
+      <script>
+        var app = "https://ssm-kadipur-khurd-school.onrender.com";
+        var go = function () { location.replace(app + '/app'); };
+        fetch(app + '/api/auth/config', { mode: 'no-cors', cache: 'no-store' }).then(go, go);
+        setTimeout(go, 60000);
+      </script>
     </div>
   </main>
 </body>

@@ -95,7 +95,8 @@ data/          Created at runtime: db.json, uploaded files, cached NCERT PDFs, k
   npm run build:pages
   ```
 
-  GitHub Pages serves `docs/` from the `main` branch. On Pages the **Login** button opens a "school app coming soon" page, because GitHub Pages cannot run the Node.js server.
+  GitHub Pages serves `docs/` from the `main` branch. GitHub Pages cannot run the Node.js server, so the **Login** button opens the hosted app (`APP_URL` in `scripts/build-pages.mjs`, currently the Render service) after waking it up.
+- **Live links:** website https://abhinavp16.github.io/ssm-kadipur-khurd-school/ · app https://ssm-kadipur-khurd-school.onrender.com
 - **The school app on Render (free):** `render.yaml` deploys the whole app (website, portal, API, live classes) as one web service in Singapore, rebuilt automatically on every push to `main`.
   - Free plan: it sleeps after 15 minutes without visitors (the first visit then takes about 30 seconds), and its disk is temporary, so data entered by users resets on restart while the demo data is recreated. For real school use, move to a paid plan with a persistent disk, or to a database.
   - Demo mode is on (`DEMO_MODE=true`): the login page shows the demo password so anyone with the link can try it. Set `DEMO_MODE=false` in Render before real use.
