@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Saraswati Shishu Mandir, Kadipur Khurd</title>
-  <meta name="description" content="Saraswati Shishu Mandir, Kadipur Khurd — Nursery to Class 8. Values, discipline and modern digital learning. Swayameva Mrugendrata.">
+  <meta name="description" content="Saraswati Shishu Mandir, Kadipur Khurd (District Sultanpur, Uttar Pradesh) — Nursery to Class 8. Values, discipline and modern digital learning. Swayameva Mrugendrata.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"School","name":"Saraswati Shishu Mandir, Kadipur Khurd","alternateName":"सरस्वती शिशु मंदिर, कादीपुर खुर्द","slogan":"Swayameva Mrugendrata","telephone":"+91-9621105708","email":"ssmkadipurkhurd@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Kadipur Khurd, Sultanpur","addressRegion":"Uttar Pradesh","addressCountry":"IN"}}</script>
   <meta name="theme-color" content="#1f3a93">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/assets/icon-192.png">
@@ -23,6 +24,7 @@
       <a href="#about" data-i18n="nav_about">About</a>
       <a href="#academics" data-i18n="nav_academics">Academics</a>
       <a href="#digital" data-i18n="nav_digital">Digital Campus</a>
+      <a href="#app" data-i18n="nav_app">School App</a>
       <a href="#notices" data-i18n="nav_notices">Notices</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
       <button type="button" class="menu-theme" id="themeBtn2"><i data-icon="moon"></i><span data-i18n="dark_mode">Dark mode</span></button>
@@ -111,10 +113,24 @@
       <div class="card feat"><i data-icon="chat"></i><h3 data-i18n="f5">Secure chat</h3><p data-i18n="f5p">Students, parents and teachers chat and share files privately.</p></div>
       <div class="card feat"><i data-icon="bell"></i><h3 data-i18n="f6">Instant notices</h3><p data-i18n="f6p">Important announcements arrive as push notifications. Works offline, in English and Hindi, with dark mode.</p></div>
     </div>
-    <div class="card install mt" id="install">
-      <i class="install-ic" data-icon="smartphone"></i><div class="grow"><h3 data-i18n="inst_h">Install the app on your phone</h3><p class="muted small" data-i18n="inst_p">Open this website on your phone and tap "Install" (Android) or Share → "Add to Home Screen" (iPhone). Log in with your registered mobile number and password.</p></div>
-      <button class="btn primary hidden" id="installBtn" data-i18n="inst_btn">Install app</button>
-      <a class="btn outline" href="/app" data-i18n="login" data-auth="open_app">Login</a>
+    <div class="card app-card" id="app">
+      <div>
+        <span class="kicker" data-i18n="nav_app">School App</span>
+        <h3 data-i18n="app_h">Open the school app</h3>
+        <p class="muted" data-i18n="app_p">Students, parents and teachers log in with their registered mobile number and password. It works in any browser — nothing to download — and can be installed on your phone.</p>
+        <div class="app-url" id="appUrlRow"><i data-icon="globe"></i><a id="appUrl" href="/app">/app</a><button type="button" class="btn ghost sm" id="copyApp" data-i18n="copy_link">Copy link</button></div>
+        <div class="row wrap">
+          <a class="btn primary lg" href="/app" data-i18n="app_open">Open the school app</a>
+          <button type="button" class="btn outline lg hidden" id="installBtn" data-i18n="inst_btn">Install app</button>
+        </div>
+        <p class="tiny muted" style="margin:12px 0 0" data-i18n="inst_p">On a phone: tap "Install" (Android) or Share → "Add to Home Screen" (iPhone).</p>
+      </div>
+      <div class="app-card-side">
+        <div><i data-icon="video"></i><span data-i18n="side_1">Live classes</span></div>
+        <div><i data-icon="book"></i><span data-i18n="side_2">NCERT books</span></div>
+        <div><i data-icon="homework"></i><span data-i18n="side_3">Homework</span></div>
+        <div><i data-icon="grades"></i><span data-i18n="side_4">Results &amp; attendance</span></div>
+      </div>
     </div>
   </section>
 
@@ -140,7 +156,7 @@
 
   <footer class="site-foot">
     <div><b data-i18n="school">Saraswati Shishu Mandir</b>, <span data-i18n="place">Kadipur Khurd</span> · “स्वयमेव मृगेन्द्रता”</div>
-    <div class="small">© <span id="year"></span> · <a href="/app" data-i18n="login" data-auth="open_app">Login</a></div>
+    <div class="small">© <span id="year"></span> · <a href="/app" data-i18n="nav_app">School App</a> · <a href="#contact" data-i18n="nav_contact">Contact</a></div>
   </footer>
 
   <script type="module" src="/js/site.js"></script>

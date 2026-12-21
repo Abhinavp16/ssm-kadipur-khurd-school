@@ -187,3 +187,15 @@ html, body { max-width: 100%; overflow-x: clip; }
   .contact-card .row .btn { flex: 1; }
 }
 @media (max-width: 420px) { .site-brand span { display: none; } }
+
+/* ---------- school app card ---------- */
+.app-card { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; padding: 26px; margin-top: 18px; background: var(--brand-50); border-color: var(--brand-100); }
+.app-card h3 { font-size: 1.4rem; margin: 0 0 6px; }
+.app-url { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--brand-100); border-radius: 12px; padding: 6px 6px 6px 12px; margin: 14px 0; }
+.app-url svg.i { color: var(--brand); width: 20px; height: 20px; flex: none; }
+.app-url a { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; flex: 1; min-width: 0; }
+.app-card-side { display: grid; gap: 10px; align-content: center; }
+.app-card-side div { display: flex; align-items: center; gap: 12px; background: var(--surface); border-radius: 12px; padding: 12px 14px; font-weight: 700; }
+.app-card-side i { width: 38px; height: 38px; border-radius: 10px; background: var(--brand-50); color: var(--brand); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.app-card-side i svg.i { width: 20px; height: 20px; }
+@media (max-width: 900px) { .app-card { grid-template-columns: 1fr; padding: 18px; gap: 16px; } .app-card .row .btn { flex: 1; } .app-card-side { grid-template-columns: 1fr 1fr; } .app-card-side div { padding: 10px; font-size: .9rem; } }

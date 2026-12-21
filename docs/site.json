@@ -4,15 +4,15 @@
   "motto": "Swayameva Mrugendrata",
   "mottoHi": "स्वयमेव मृगेन्द्रता",
   "about": "Saraswati Shishu Mandir, Kadipur Khurd nurtures children from Nursery to Class 8 with strong values, discipline and modern learning. Our motto, “Swayameva Mrugendrata”, reminds every child that true strength comes from one's own effort.",
-  "address": "Kadipur Khurd",
-  "phone": "",
-  "email": "",
+  "address": "Kadipur Khurd, District Sultanpur, Uttar Pradesh",
+  "phone": "+91 96211 05708",
+  "email": "ssmkadipurkhurd@gmail.com",
   "announcements": [
     {
       "id": "web",
       "title": "Our new school website is online",
       "body": "Welcome! Learn about our school, classes and subjects here. A demo of the school app for online classes, homework and results is open — tap Login to try it.",
-      "createdAt": 1797860656983
+      "createdAt": 1797862083496
     }
   ]
 }

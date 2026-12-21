@@ -25,7 +25,7 @@ let html = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
 html = html
   .replaceAll('href="/app"', 'href="app.html"')
   .replace(/(href|src)="\/(?!\/)/g, '$1="')
-  .replace('<meta name="theme-color"', '<meta name="ssm-static" content="1">\n  <meta name="theme-color"');
+  .replace('<meta name="theme-color"', `<meta name="ssm-static" content="1">${APP_URL ? `\n  <meta name="ssm-app-url" content="${APP_URL}">` : ''}\n  <meta name="theme-color"`);
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
 
 // ---- school details for the website (no server on Pages) ----
@@ -36,10 +36,10 @@ const pick = ({ schoolName, place, motto, mottoHi, about, address, phone, email 
 const defaults = {
   schoolName: 'Saraswati Shishu Mandir', place: 'Kadipur Khurd', motto: 'Swayameva Mrugendrata', mottoHi: 'स्वयमेव मृगेन्द्रता',
   about: 'Saraswati Shishu Mandir, Kadipur Khurd nurtures children from Nursery to Class 8 with strong values, discipline and modern learning. Our motto, “Swayameva Mrugendrata”, reminds every child that true strength comes from one\'s own effort.',
-  address: 'Kadipur Khurd', phone: '', email: '',
+  address: 'Kadipur Khurd, District Sultanpur, Uttar Pradesh', phone: '+91 96211 05708', email: 'ssmkadipurkhurd@gmail.com',
 };
 const site = {
-  ...defaults, ...Object.fromEntries(Object.entries(pick(settings)).filter(([, v]) => v !== undefined)),
+  ...defaults, ...Object.fromEntries(Object.entries(pick(settings)).filter(([, v]) => v !== undefined && v !== '')),
   // Only a true statement about the website itself — sample notices from the demo data are not published.
   announcements: [{ id: 'web', title: 'Our new school website is online', body: APP_URL ? 'Welcome! Learn about our school, classes and subjects here. A demo of the school app for online classes, homework and results is open — tap Login to try it.' : 'Welcome! Learn about our school, classes and subjects here. The school app for online classes, homework and results is coming soon.', createdAt: Date.now() }],
 };

@@ -181,4 +181,12 @@ export const HI = {
   'Student · Class 8': 'छात्र · कक्षा 8', 'Parent · Class 6': 'अभिभावक · कक्षा 6', 'Parent · Nursery': 'अभिभावक · नर्सरी',
   'NCERT books for Class 1–8': 'कक्षा 1–8 की एनसीईआरटी पुस्तकें', 'No NCERT textbooks for pre-primary classes': 'पूर्व-प्राथमिक कक्षाओं के लिए एनसीईआरटी पुस्तकें नहीं हैं',
   "NCERT does not publish textbooks for Nursery, LKG and UKG. Your child's teacher shares rhymes, stories and activity sheets in Homework and Chat.": 'एनसीईआरटी नर्सरी, एलकेजी और यूकेजी के लिए पाठ्यपुस्तकें प्रकाशित नहीं करता। आपके बच्चे के आचार्य गृहकार्य और चैट में कविताएँ, कहानियाँ और गतिविधि पत्रक साझा करते हैं।',
+  // stricter login
+  'Password must be at least 8 characters and include letters and numbers.': 'पासवर्ड कम से कम 8 अक्षरों का हो और उसमें अक्षर व अंक दोनों हों।',
+  'This password is too common. Please choose another.': 'यह पासवर्ड बहुत आम है। कृपया कोई दूसरा चुनें।',
+  "Don't use your mobile number in your password.": 'पासवर्ड में अपना मोबाइल नंबर न रखें।',
+  "Don't use your name in your password.": 'पासवर्ड में अपना नाम न रखें।',
+  'Too many login attempts from this network. Please try again in 15 minutes.': 'इस नेटवर्क से बहुत अधिक लॉगिन प्रयास हुए। 15 मिनट बाद फिर से प्रयास करें।',
+  'Too many wrong attempts. Please wait 15 minutes and try again, or ask the school office to reset your password.': 'बहुत अधिक गलत प्रयास। 15 मिनट बाद फिर से प्रयास करें, या विद्यालय कार्यालय से नया पासवर्ड बनवाएँ।',
+  "At least 8 characters, with letters and numbers. Don't use your name or mobile number.": 'कम से कम 8 अक्षर, जिनमें अक्षर और अंक दोनों हों। अपना नाम या मोबाइल नंबर न रखें।',
 };

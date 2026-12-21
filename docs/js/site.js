@@ -17,9 +17,9 @@ const HI = {
   f4: 'अभिभावकों के लिए अंक', f4p: 'विषय-वार अंक, प्रगति चार्ट और उपस्थिति — हमेशा अद्यतन।',
   f5: 'सुरक्षित चैट', f5p: 'छात्र, अभिभावक और शिक्षक निजी रूप से बात करें और फ़ाइलें साझा करें।',
   f6: 'तुरंत सूचनाएँ', f6p: 'महत्वपूर्ण सूचनाएँ पुश नोटिफ़िकेशन से आती हैं। ऑफ़लाइन, हिन्दी-अंग्रेज़ी और डार्क मोड में भी।',
-  inst_h: 'ऐप को अपने फ़ोन में इंस्टॉल करें', inst_p: 'फ़ोन पर यह वेबसाइट खोलें और "Install" (एंड्रॉइड) या Share → "Add to Home Screen" (आईफ़ोन) दबाएँ। अपने पंजीकृत मोबाइल नंबर और पासवर्ड से लॉगिन करें।', inst_btn: 'ऐप इंस्टॉल करें',
+  inst_h: 'ऐप को अपने फ़ोन में इंस्टॉल करें', inst_p: 'फ़ोन पर: "Install" (एंड्रॉइड) या Share → "Add to Home Screen" (आईफ़ोन) दबाएँ।', inst_btn: 'ऐप इंस्टॉल करें',
   not_h: 'विद्यालय से नवीनतम', con_h: 'हमसे मिलें या संपर्क करें', adm_h: 'प्रवेश संबंधी जानकारी', adm_p: 'नर्सरी से कक्षा 8 तक प्रवेश की जानकारी के लिए कृपया विद्यालय कार्यालय से संपर्क करें।',
-  dark_mode: 'डार्क मोड', lbl_classes: 'कक्षाएँ', lbl_subjects: 'विषय', lbl_medium: 'हिन्दी व अंग्रेज़ी माध्यम · कक्षा 1–8 के लिए आधिकारिक एनसीईआरटी पुस्तकें',
+  dark_mode: 'डार्क मोड', nav_app: 'स्कूल ऐप', app_h: 'स्कूल ऐप खोलें', app_p: 'छात्र, अभिभावक और आचार्य अपने पंजीकृत मोबाइल नंबर और पासवर्ड से लॉगिन करते हैं। यह किसी भी ब्राउज़र में चलता है — कुछ डाउनलोड नहीं करना — और फ़ोन में इंस्टॉल भी हो सकता है।', app_open: 'स्कूल ऐप खोलें', copy_link: 'लिंक कॉपी करें', copied: 'कॉपी हो गया!', side_1: 'लाइव कक्षाएँ', side_2: 'एनसीईआरटी पुस्तकें', side_3: 'गृहकार्य', side_4: 'परिणाम व उपस्थिति', lbl_classes: 'कक्षाएँ', lbl_subjects: 'विषय', lbl_medium: 'हिन्दी व अंग्रेज़ी माध्यम · कक्षा 1–8 के लिए आधिकारिक एनसीईआरटी पुस्तकें',
   sub_hi: 'हिन्दी', sub_en: 'अंग्रेज़ी', sub_math: 'गणित', sub_sci: 'विज्ञान', sub_ss: 'सामाजिक विज्ञान', sub_sk: 'संस्कृत', sub_art: 'कला', sub_pe: 'शारीरिक शिक्षा', sub_voc: 'व्यावसायिक शिक्षा', no_notices: 'अभी कोई सूचना नहीं।', c_address: 'पता', c_phone: 'फ़ोन', c_email: 'ईमेल', c_tba: 'जल्द जोड़ा जाएगा', c_call: 'विद्यालय को फ़ोन करें', c_dir: 'रास्ता देखें', c_call_office: 'विद्यालय कार्यालय को फ़ोन करें',
 };
 let lang = localStorage.getItem('ssm_lang') || 'en';
@@ -82,5 +82,14 @@ document.getElementById('installBtn').onclick = async () => { if (!deferred) ret
 const STATIC = !!document.querySelector('meta[name="ssm-static"]');
 if (!STATIC && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 
+// School app link: the same server here; on GitHub Pages the hosted app's address comes from a meta tag.
+const APP = STATIC ? (document.querySelector('meta[name="ssm-app-url"]')?.content || '') : location.origin;
+const appLink = document.getElementById('appUrl');
+if (APP) appLink.textContent = APP.replace(/^https?:\/\//, '') + '/app';
+else document.getElementById('appUrlRow').classList.add('hidden');
+document.getElementById('copyApp').onclick = async (e) => {
+  const btn = e.currentTarget;
+  try { await navigator.clipboard.writeText(APP + '/app'); btn.textContent = tx('copied', 'Copied!'); setTimeout(() => { btn.textContent = tx('copy_link', 'Copy link'); }, 2000); } catch { /* clipboard blocked */ }
+};
 fetch(STATIC ? 'site.json' : '/api/public/site').then((r) => r.json()).then((d) => { site = d; renderDynamic(); }).catch(() => {});
 apply();

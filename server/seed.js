@@ -121,7 +121,7 @@ export function seed() {
   const announcements = [
     { id: 'n_1', title: 'Welcome to our new school app', body: 'Students, parents and teachers can now join online classes, read NCERT books, submit homework and check results from one app. Log in with your registered mobile number and password.', roles: [], classNums: [], important: false, public: true, authorId: 'u_principal', createdAt: now - 86400e3 * 2 },
     { id: 'n_2', title: 'Unit Test 2 marks are published', body: 'Parents can view subject-wise marks on the Grades dashboard. Please contact the class teacher for any queries.', roles: ['student', 'parent'], classNums: [], important: true, public: false, authorId: 'u_principal', createdAt: now - 86400e3 },
-    { id: 'n_3', title: 'Parent–Teacher Meeting on Saturday', body: 'A parent–teacher meeting will be held on Saturday from 10:00 AM to 1:00 PM in the school hall.', roles: [], classNums: [], important: false, public: true, authorId: 'u_manager', createdAt: now - 3600e3 * 5 },
+    { id: 'n_3', title: 'Parent–Teacher Meeting on Saturday', body: 'A parent–teacher meeting will be held on Saturday from 10:00 AM to 1:00 PM in the school hall.', roles: [], classNums: [], important: false, public: false, // sample: inside the app only, never on the public website authorId: 'u_manager', createdAt: now - 3600e3 * 5 },
   ];
 
   const notes = [
@@ -160,9 +160,9 @@ export function seed() {
       motto: 'Swayameva Mrugendrata',
       mottoHi: 'स्वयमेव मृगेन्द्रता',
       about: 'Saraswati Shishu Mandir, Kadipur Khurd nurtures children from Nursery to Class 8 with strong values, discipline and modern learning. Our motto, “Swayameva Mrugendrata”, reminds every child that true strength comes from one\'s own effort.',
-      address: 'Kadipur Khurd',
-      phone: '',
-      email: '',
+      address: 'Kadipur Khurd, District Sultanpur, Uttar Pradesh',
+      phone: '+91 96211 05708',
+      email: 'ssmkadipurkhurd@gmail.com',
       demoMode: true,
     },
     users, sessions: [], classes, conversations, messages, files: [], assignments, submissions,
