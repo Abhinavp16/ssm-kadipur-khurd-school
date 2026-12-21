@@ -31,13 +31,16 @@ const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
 const ICE_SERVERS = process.env.ICE_SERVERS ? JSON.parse(process.env.ICE_SERVERS) : [];
 const OTP_LOGIN = process.env.OTP_LOGIN === 'true'; // SMS OTP login is off for now: mobile number + password
 
-// ncert.nic.in uses Let's Encrypt's newer "Root YE" chain, which Node's bundled CA list may not include yet.
-// Trust the operating system's certificate store as well (certificate checks stay ON).
+// ncert.nic.in uses Let's Encrypt's newer "Root YE" chain, which Node's bundled CA list (and some servers'
+// system lists) don't include yet. Trust Node's list + the operating system's store + the public certificates
+// shipped in server/ca-certs/. Certificate checks stay ON.
 try {
   if (tls.getCACertificates && tls.setDefaultCACertificates) {
-    tls.setDefaultCACertificates([...new Set([...tls.getCACertificates('default'), ...tls.getCACertificates('system')])]);
+    const caDir = path.join(__dirname, 'ca-certs');
+    const extra = fs.existsSync(caDir) ? fs.readdirSync(caDir).filter((f) => f.endsWith('.pem')).map((f) => fs.readFileSync(path.join(caDir, f), 'utf8')) : [];
+    tls.setDefaultCACertificates([...new Set([...tls.getCACertificates('default'), ...tls.getCACertificates('system'), ...extra])]);
   }
-} catch (e) { console.warn('Could not load system certificates:', e.message); }
+} catch (e) { console.warn('Could not load extra certificates:', e.message); }
 
 const db = createDb(path.join(DATA, 'db.json'), seed, { reset: process.argv.includes('--reset') });
 const D = db.data;
