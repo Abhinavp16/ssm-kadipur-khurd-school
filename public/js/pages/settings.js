@@ -1,4 +1,4 @@
-import { state, t, html, icon, api, $, toast, avatar, roleName, classLabel, isAdmin, on, errText, fmtSize } from '../core.js';
+import { state, t, html, icon, api, $, toast, avatar, roleName, classLabel, isAdmin, on, errText, fmtSize, PASSWORD_HINT, passwordOk } from '../core.js';
 import { setLang, setTheme } from '../app.js';
 import { pushStatus, enablePush, disablePush } from '../push.js';
 
@@ -24,6 +24,7 @@ export default async function (view, params, { setTitle }) {
           <label class="field"><span>${t('New password')}</span><input class="input" type="password" name="next" autocomplete="new-password"></label>
           <label class="field"><span>${t('Confirm new password')}</span><input class="input" type="password" name="next2" autocomplete="new-password"></label>
         </div>
+        <p class="tiny muted" style="margin:-4px 0 10px">${t(PASSWORD_HINT)}</p>
         <div class="row wrap between"><label class="check"><input type="checkbox" data-showpw> ${t('Show passwords')}</label><button class="btn primary">${icon('check', 'sm')} ${t('Change password')}</button></div>
         <p class="form-error" id="pwErr" role="alert"></p></form>
 
@@ -72,7 +73,7 @@ export default async function (view, params, { setTitle }) {
     on(view, 'submit', '#pwForm', async (e, f) => {
       e.preventDefault();
       const err = f.querySelector('#pwErr'); err.textContent = '';
-      if (f.next.value.length < 6) { err.textContent = errText('weak_password'); return f.next.focus(); }
+      if (!passwordOk(f.next.value)) { err.textContent = errText('weak_password'); return f.next.focus(); }
       if (f.next.value !== f.next2.value) { err.textContent = t('The two passwords do not match.'); return f.next2.focus(); }
       try { await api('/auth/password', { method: 'POST', body: { current: f.current.value, next: f.next.value } }); f.reset(); toast(t('Password changed. Your other devices were signed out.'), { type: 'success', icon: 'checkCircle' }); }
       catch (ex) { err.textContent = errText(ex); }

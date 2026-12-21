@@ -21,7 +21,7 @@ async function userForm(u, all, onDone) {
       <div class="field"><span>${t('Mobile number (used to log in)')}</span><input class="input" name="phone" inputmode="numeric" maxlength="10" required value="${u?.phone || ''}"></div>
       <div class="field"><span>${t('Google email (optional)')}</span><input class="input" name="email" type="email" value="${u?.email || ''}"></div>
     </div>
-    ${u ? '' : html`<div class="field"><span>${t('Temporary password')}</span><div class="row"><input class="input" name="password" minlength="6" required value="${tmp}" autocomplete="off"><button type="button" class="btn" data-gen title="${t('New password')}">${icon('refresh', 'sm')}</button></div><span class="tiny muted">${t('Give this to the person. They will choose their own password at first login.')}</span></div>`}
+    ${u ? '' : html`<div class="field"><span>${t('Temporary password')}</span><div class="row"><input class="input" name="password" minlength="8" required value="${tmp}" autocomplete="off"><button type="button" class="btn" data-gen title="${t('New password')}">${icon('refresh', 'sm')}</button></div><span class="tiny muted">${t('Give this to the person. They will choose their own password at first login.')}</span></div>`}
     <div data-for="student" class="grid c2" style="gap:0 12px">
       <div class="field"><span>${t('Class')}</span><select class="input" name="classNum">${state.meta.classNums.map((n) => html`<option value="${n}" ${u?.classNum === n ? 'selected' : ''}>${classLabel(n)}</option>`)}</select></div>
       <div class="field"><span>${t('Roll no.')}</span><input class="input" name="roll" type="number" min="1" value="${u?.roll || ''}"></div>

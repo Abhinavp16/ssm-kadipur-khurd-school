@@ -1,5 +1,5 @@
 // App shell: login, navigation, router, realtime notifications.
-import { state, t, html, icon, api, $, $$, toast, modal, avatar, roleName, errText, GOOGLE_G, isAdmin, spinner, formData, classLabel } from './core.js';
+import { state, t, html, icon, api, $, $$, toast, modal, avatar, roleName, errText, GOOGLE_G, isAdmin, spinner, formData, classLabel, PASSWORD_HINT, passwordOk } from './core.js';
 
 const PAGES = {
   dashboard: () => import('./pages/dashboard.js'),
@@ -160,7 +160,7 @@ async function showSetPassword() {
       <form id="setPwForm" novalidate>
         ${pwField('newPw', t('New password'), 'new-password')}
         ${pwField('newPw2', t('Confirm new password'), 'new-password')}
-        <p class="tiny muted" style="margin:-6px 0 8px">${t('At least {n} characters. Avoid your name or mobile number.', { n: cfg.minPassword || 6 })}</p>
+        <p class="tiny muted" style="margin:-6px 0 8px">${t(PASSWORD_HINT)}</p>
         <p class="form-error" id="err" role="alert"></p>
         <button class="btn primary block lg" id="setPwBtn">${t('Save and continue')} ${icon('next', 'sm')}</button>
       </form>
@@ -173,7 +173,7 @@ async function showSetPassword() {
   $('#setPwForm').onsubmit = async (e) => {
     e.preventDefault();
     const a = $('#newPw').value, b = $('#newPw2').value;
-    if (a.length < (cfg.minPassword || 6)) { err.textContent = errText('weak_password'); return $('#newPw').focus(); }
+    if (!passwordOk(a)) { err.textContent = errText('weak_password'); return $('#newPw').focus(); }
     if (a !== b) { err.textContent = t('The two passwords do not match.'); return $('#newPw2').focus(); }
     const btn = $('#setPwBtn'); btn.disabled = true;
     try {

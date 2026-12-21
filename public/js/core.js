@@ -155,11 +155,18 @@ const ERRORS = {
   ended: 'This class has ended.',
   google_not_configured: 'Google sign-in is not set up yet.',
   wrong_login: 'Mobile number or password is incorrect.',
-  locked: 'Too many wrong attempts. Please wait 5 minutes and try again, or ask the school office to reset your password.',
-  weak_password: 'Password must be at least 6 characters.',
+  locked: 'Too many wrong attempts. Please wait 15 minutes and try again, or ask the school office to reset your password.',
+  ip_locked: 'Too many login attempts from this network. Please try again in 15 minutes.',
+  weak_password: 'Password must be at least 8 characters and include letters and numbers.',
+  common_password: 'This password is too common. Please choose another.',
+  password_has_phone: "Don't use your mobile number in your password.",
+  password_has_name: "Don't use your name in your password.",
   wrong_current_password: 'Your current password is not correct.',
   same_password: 'Choose a password different from the current one.',
 };
+// Password rule (the server checks it too): 8+ characters with letters and numbers.
+export const PASSWORD_HINT = "At least 8 characters, with letters and numbers. Don't use your name or mobile number.";
+export const passwordOk = (p) => String(p).length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p);
 export const errText = (e) => t(ERRORS[e?.code || e] || 'Something went wrong. Please try again.');
 
 // ---------- formatting ----------

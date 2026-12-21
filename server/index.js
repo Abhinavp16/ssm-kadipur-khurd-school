@@ -15,7 +15,7 @@ import webpush from 'web-push';
 import { createDb, newId } from './db.js';
 import { seed } from './seed.js';
 import { CATALOG, findBook, parseBookFile, SUBJECTS, SUBJECTS_BY_CLASS, subjectsFor, EXAMS, CLASS_NUMS, BOOK_CLASSES, PRE_PRIMARY } from './catalog.js';
-import { hashPassword, checkPassword, tempPassword, DEMO_PASSWORD, MIN_PASSWORD } from './passwords.js';
+import { hashPassword, checkPassword, tempPassword, passwordProblem, DUMMY_HASH, DEMO_PASSWORD, MIN_PASSWORD } from './passwords.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -93,7 +93,7 @@ const need = (cond, status, msg) => { if (!cond) throw new HttpError(status, msg
 function createSession(u) {
   const token = crypto.randomBytes(32).toString('hex');
   D.sessions = D.sessions.filter((s) => s.expiresAt > now());
-  D.sessions.push({ hash: sha(token), userId: u.id, createdAt: now(), expiresAt: now() + 30 * 86400e3 });
+  D.sessions.push({ hash: sha(token), userId: u.id, createdAt: now(), expiresAt: now() + 7 * 86400e3 }); // sessions last 7 days
   save();
   return token;
 }
@@ -121,7 +121,9 @@ function userFromMediaToken(mt) {
 // ---------- app ----------
 const app = express();
 app.disable('x-powered-by');
+app.set('trust proxy', 1); // behind the hosting platform's proxy: real client IP and HTTPS detection
 app.use((req, res, next) => {
+  if (req.secure) res.setHeader('Strict-Transport-Security', 'max-age=15552000; includeSubDomains');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'same-origin');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
@@ -166,17 +168,34 @@ const normPhone = (p) => { const d = String(p || '').replace(/\D/g, ''); const t
 
 app.get('/api/auth/config', (req, res) => res.json({ demoMode: DEMO, googleClientId: GOOGLE_CLIENT_ID, demoPassword: DEMO ? DEMO_PASSWORD : undefined, minPassword: MIN_PASSWORD, otp: OTP_LOGIN }));
 
-// Mobile number + password. Same message for unknown number or wrong password; 5 failures lock the number for 5 minutes.
-const failures = new Map(); // phone -> { count, until }
+// Mobile number + password.
+// - Same message for an unknown number or a wrong password, and the same work for both (no timing hint).
+// - 5 wrong attempts lock that number for 15 minutes.
+// - 20 failed attempts from one network within 15 minutes pause logins from that network.
+const LOCK_MS = 15 * 60e3;
+const failures = new Map(); // phone -> { count, until, last }
+const ipFailures = new Map(); // ip -> { count, since }
+setInterval(() => {
+  const t = now();
+  for (const [k, v] of failures) if ((v.until || v.last + LOCK_MS) < t) failures.delete(k);
+  for (const [k, v] of ipFailures) if (t - v.since > LOCK_MS) ipFailures.delete(k);
+}, 10 * 60e3).unref();
 app.post('/api/auth/login', (req, res) => {
+  const ip = req.ip || 'unknown';
+  const fi = ipFailures.get(ip);
+  if (fi && now() - fi.since < LOCK_MS && fi.count >= 20) throw new HttpError(429, 'ip_locked');
   const phone = normPhone(req.body.phone);
   need(phone, 400, 'invalid_phone');
   const f = failures.get(phone);
   if (f?.until && f.until > now()) throw new HttpError(429, 'locked');
   const user = D.users.find((u) => u.phone === phone && u.active !== false);
-  if (!user || !checkPassword(req.body.password, user.passwordHash)) {
-    const count = (f?.until ? 0 : f?.count || 0) + 1;
-    failures.set(phone, { count, until: count >= 5 ? now() + 5 * 60e3 : 0 });
+  const ok = checkPassword(req.body.password, user?.passwordHash || DUMMY_HASH) && !!user;
+  if (!ok) {
+    const recent = f && !f.until && now() - f.last < LOCK_MS; // wrong tries count within a 15-minute window
+    const count = (recent ? f.count : 0) + 1;
+    failures.set(phone, { count, until: count >= 5 ? now() + LOCK_MS : 0, last: now() });
+    const cur = fi && now() - fi.since < LOCK_MS ? fi : { count: 0, since: now() };
+    ipFailures.set(ip, { count: cur.count + 1, since: cur.since });
     throw new HttpError(401, count >= 5 ? 'locked' : 'wrong_login');
   }
   failures.delete(phone);
@@ -187,7 +206,8 @@ app.post('/api/auth/login', (req, res) => {
 app.post('/api/auth/password', auth, (req, res) => {
   const u = req.user;
   const next = String(req.body.next || '');
-  need(next.length >= MIN_PASSWORD, 400, 'weak_password');
+  const bad = passwordProblem(next, u);
+  need(!bad, 400, bad);
   need(u.mustChangePassword || checkPassword(req.body.current, u.passwordHash), 400, 'wrong_current_password');
   need(!checkPassword(next, u.passwordHash), 400, 'same_password');
   u.passwordHash = hashPassword(next);
@@ -304,7 +324,8 @@ function applyUserFields(u, b) {
 }
 app.post('/api/users', auth, adminOnly, (req, res) => {
   const password = String(req.body.password || '');
-  need(password.length >= MIN_PASSWORD, 400, 'weak_password');
+  const bad = passwordProblem(password, { phone: req.body.phone, name: req.body.name });
+  need(!bad, 400, bad);
   const u = { id: newId('u'), createdAt: now(), active: true, passwordHash: hashPassword(password), mustChangePassword: true, color: ['#2f4fb5', '#e8590c', '#2b8a3e', '#c2255c', '#7048e8', '#0b7285'][D.users.length % 6] };
   need(req.body.phone, 400, 'invalid_phone');
   applyUserFields(u, { role: 'student', ...req.body });
@@ -316,7 +337,8 @@ app.post('/api/users', auth, adminOnly, (req, res) => {
 app.put('/api/users/:id/password', auth, adminOnly, (req, res) => {
   const u = userById(req.params.id); need(u, 404, 'not_found');
   const password = String(req.body.password || '') || tempPassword();
-  need(password.length >= MIN_PASSWORD, 400, 'weak_password');
+  const bad = passwordProblem(password, u);
+  need(!bad, 400, bad);
   u.passwordHash = hashPassword(password);
   u.mustChangePassword = u.id !== req.user.id;
   D.sessions = D.sessions.filter((x) => x.userId !== u.id || u.id === req.user.id);
