@@ -1,0 +1,22 @@
+{
+  "name": "Saraswati Shishu Mandir, Kadipur Khurd",
+  "short_name": "SSM Kadipur",
+  "description": "Online classes, NCERT books, homework, grades, attendance and notices for Saraswati Shishu Mandir, Kadipur Khurd.",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f6fb",
+  "theme_color": "#1f3a93",
+  "lang": "en",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Online classes", "url": "/app#/classes", "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "NCERT Library", "url": "/app#/library", "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Homework", "url": "/app#/homework", "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
