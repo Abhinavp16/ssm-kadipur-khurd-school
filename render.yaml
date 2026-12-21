@@ -10,7 +10,7 @@ services:
     branch: main
     buildCommand: npm install --omit=dev
     startCommand: npm start
-    healthCheckPath: /api/auth/config
+    healthCheckPath: /healthz
     autoDeploy: true
     envVars:
       - key: NODE_VERSION

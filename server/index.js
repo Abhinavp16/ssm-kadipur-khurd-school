@@ -146,6 +146,9 @@ const authMedia = (req, res, next) => {
 const staffOnly = (req, res, next) => (isStaff(req.user) ? next() : res.status(403).json({ error: 'forbidden' }));
 const adminOnly = (req, res, next) => (isAdmin(req.user) ? next() : res.status(403).json({ error: 'forbidden' }));
 
+// ---------- health check (used by the hosting platform) ----------
+app.get('/healthz', (req, res) => res.json({ ok: true, uptime: Math.round(process.uptime()) }));
+
 // ---------- public website ----------
 app.get('/api/public/site', (req, res) => {
   const { schoolName, place, motto, mottoHi, about, address, phone, email } = D.settings;
